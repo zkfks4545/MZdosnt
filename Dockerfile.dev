@@ -1,0 +1,18 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# ensure node modules binaries are on PATH
+ENV PATH /app/node_modules/.bin:$PATH
+
+# install dependencies
+COPY package*.json ./
+RUN npm install --silent
+
+# copy source
+COPY . .
+
+EXPOSE 5173
+
+# Vite needs --host to be reachable from host
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
